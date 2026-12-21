@@ -55,5 +55,23 @@
     "typescript-eslint": "^8.0.0",
     "typesync": "^0.15.0",
     "yarn-deduplicate": "^6.0.0"
+  },
+  "//": [
+    "resolutions (2026-12-22): dev-only overrides for Dependabot alerts that no parent release fixes yet.",
+    "jest 30.5.2 (jest-config, jest-runtime, @jest/reporters) asks for glob ^13.0.6, and test-exclude 7 (under",
+    "babel-plugin-istanbul) for glob ^10.4.1 and minimatch ^10.2.2. Every glob before 14.0.6 and every minimatch",
+    "before 11.0.8 has an advisory. They only call glob.sync() / glob() with cwd, nodir, dot, posix, ignore and",
+    "windowsPathsNoEscape, and minimatch(path, pattern, { dot, windowsPathsNoEscape }), which work the same in",
+    "glob 14 and minimatch 11. None of this reaches users: it is under devDependencies, and yarn.lock is not published.",
+    "yarn 1 cannot limit a resolution to the old range, so a line keeps forcing its version after the parent moves on.",
+    "When jest or babel-plugin-istanbul is updated, delete the lines whose parent now asks for glob >= 14.0.6 or",
+    "minimatch >= 11.0.10 (yarn why glob / yarn why minimatch)."
+  ],
+  "resolutions": {
+    "**/jest-config/glob": "^14.0.6",
+    "**/jest-runtime/glob": "^14.0.6",
+    "**/@jest/reporters/glob": "^14.0.6",
+    "**/test-exclude/glob": "^14.0.6",
+    "**/test-exclude/minimatch": "^11.0.10"
   }
 }
