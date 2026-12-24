@@ -1,7 +1,8 @@
 version = 1
 
 [merge.automerge_dependencies]
-versions = ["major", "minor", "patch"]
+# main に入った変更は release.yml が自動で npm に出すので、major は人が見てからマージする
+versions = ["minor", "patch"]
 usernames = ["dependabot"]
 
 [merge.message]
